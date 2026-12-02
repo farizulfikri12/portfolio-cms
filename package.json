@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio CMS monorepo. Web app in apps/web, API in apps/api.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@portfolio/web",
+    "build:web": "npm run build --workspace=@portfolio/web",
+    "preview:web": "npm run preview --workspace=@portfolio/web",
+    "dev:api": "npm run dev --workspace=@portfolio/api",
+    "start:api": "npm run start --workspace=@portfolio/api",
+    "migrate": "npm run migrate --workspace=@portfolio/api",
+    "check:api": "node --check apps/api/src/index.js",
+    "test:e2e": "npm --prefix e2e test",
+    "test:smoke": "npm --prefix e2e run test:smoke",
+    "test:uat": "npm --prefix e2e run test:uat"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

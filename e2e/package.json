@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-cms-e2e",
+  "private": true,
+  "description": "Playwright smoke and UAT for the Docker stack. Not part of the npm workspaces, so image builds do not install browsers.",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=smoke-desktop --project=smoke-mobile",
+    "test:uat": "playwright test --project=uat"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

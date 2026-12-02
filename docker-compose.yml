@@ -1,0 +1,59 @@
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.28.50.0/24
+
+services:
+  db:
+    image: postgres:15-alpine
+    networks:
+      internal:
+        ipv4_address: 172.28.50.12
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: portfolio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: ./apps/api/.env
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/portfolio
+      CORS_ORIGIN: http://localhost:8080
+      UPLOAD_DIR: /app/apps/api/uploads
+      TRUSTED_PROXY: 172.28.50.10
+    networks:
+      internal:
+        ipv4_address: 172.28.50.11
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - uploads:/app/apps/api/uploads
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    networks:
+      internal:
+        ipv4_address: 172.28.50.10
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+volumes:
+  pgdata:
+  uploads:

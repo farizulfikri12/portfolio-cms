@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #111f18;
+  --color-surface: #1b3528;
+  --color-header: #213c2c;
+  --color-text: #f0f1e7;
+  --color-muted: #c9d4c4;
+  --color-border: rgba(240, 241, 231, 0.16);
+  --color-primary: #e8bc9f;
+  --color-primary-ink: #142820;
+  --color-sage: #d0dcba;
+  --color-paper: #e7dfc9;
+  --color-danger: #ffb4a8;
+  --color-success: #c9e2b2;
+  --radius-md: 2px;
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --track-display: -0.045em;
+  --page: min(1120px, calc(100% - 48px));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-weight: 400; letter-spacing: var(--track-display); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
